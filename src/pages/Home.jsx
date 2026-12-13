@@ -3,6 +3,7 @@ import ProductCard from "../components/ProductCard";
 import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import useDebounce from "../hooks/useDebounce";
+import { normalizeProduct } from "../utils/normalizeProduct";
 
 function Home() {
   const [products, setProducts] = useState([]);
@@ -16,10 +17,10 @@ function Home() {
   useEffect(() => {
     async function loadProducts() {
       try {
-        const res = await fetch("https://dummyjson.com/products?limit=100");
+        const res = await fetch("https://fakestoreapi.com/products");
         if (!res.ok) throw new Error("Could not load products");
         const data = await res.json();
-        setProducts(data.products);
+        setProducts(data.map(normalizeProduct));
       } catch (err) {
         setError(err.message);
       } finally {
